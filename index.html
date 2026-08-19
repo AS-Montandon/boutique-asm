@@ -12,11 +12,6 @@
 
   <title>Boutique ASM</title>
 
-
-  <!-- =====================================
-       COULEUR / APP
-  ====================================== -->
-
   <meta
     name="theme-color"
     content="#28B0FD"
@@ -37,20 +32,10 @@
     content="Boutique ASM"
   >
 
-
-  <!-- =====================================
-       ICÔNE APPLE
-  ====================================== -->
-
   <link
     rel="apple-touch-icon"
     href="https://i.ibb.co/B5ChVh5c/Logo-APP.png"
   >
-
-
-  <!-- =====================================
-       FAVICON
-  ====================================== -->
 
   <link
     rel="icon"
@@ -58,177 +43,40 @@
     href="https://i.ibb.co/B5ChVh5c/Logo-APP.png"
   >
 
-
-  <!-- =====================================
-       MANIFEST ANDROID
-       On le créera juste après
-  ====================================== -->
-
   <link
     rel="manifest"
     href="./manifest.json"
   >
 
-
   <style>
-
-    * {
-      box-sizing: border-box;
-    }
 
     html,
     body {
       margin: 0;
-      min-height: 100%;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 25px;
-
-      background:
-        linear-gradient(
-          145deg,
-          #041c48 0%,
-          #075fba 55%,
-          #28B0FD 100%
-        );
-
-      font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-      color: white;
-    }
-
-
-    .app {
-      width: 100%;
-      max-width: 430px;
-
-      text-align: center;
-    }
-
-
-    .logo {
-      width: 145px;
-      height: 145px;
-
-      object-fit: cover;
-
-      border-radius: 31px;
-
-      box-shadow:
-        0 15px 40px
-        rgba(0,0,0,.28);
-
-      margin-bottom: 25px;
-    }
-
-
-    h1 {
-      margin: 0;
-
-      font-size: 33px;
-
-      font-weight: 900;
-
-      letter-spacing: .3px;
-    }
-
-
-    .subtitle {
-      margin-top: 8px;
-
-      font-size: 14px;
-
-      line-height: 1.5;
-
-      opacity: .9;
-    }
-
-
-    .loader {
-      width: 34px;
-      height: 34px;
-
-      margin:
-        32px auto
-        20px;
-
-      border:
-        4px solid
-        rgba(255,255,255,.25);
-
-      border-top-color:
-        white;
-
-      border-radius: 50%;
-
-      animation:
-        rotation
-        .8s linear
-        infinite;
-    }
-
-
-    @keyframes rotation {
-
-      to {
-        transform:
-          rotate(360deg);
-      }
-
-    }
-
-
-    .open-button {
-      display: inline-block;
+      padding: 0;
 
       width: 100%;
+      height: 100%;
 
-      max-width: 300px;
+      overflow: hidden;
 
-      margin-top: 15px;
+      background: #041C48;
+    }
 
-      padding:
-        15px 20px;
+
+    #boutiqueFrame {
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
 
       border: none;
 
-      border-radius: 50px;
-
-      background:
-        white;
-
-      color:
-        #0069D9;
-
-      font-size: 16px;
-
-      font-weight: 800;
-
-      text-decoration: none;
-
-      box-shadow:
-        0 10px 30px
-        rgba(0,0,0,.18);
-    }
-
-
-    .small {
-      margin-top: 22px;
-
-      font-size: 11px;
-
-      opacity: .7;
+      background: white;
     }
 
   </style>
@@ -238,135 +86,11 @@
 
 <body>
 
-
-  <main class="app">
-
-    <img
-      class="logo"
-      src="https://i.ibb.co/B5ChVh5c/Logo-APP.png"
-      alt="Boutique ASM"
-    >
-
-
-    <h1>
-      Boutique ASM
-    </h1>
-
-
-    <div class="subtitle">
-      Boutique officielle<br>
-      de l'AS Montandon
-    </div>
-
-
-    <div
-      id="loading"
-      class="loader">
-    </div>
-
-
-    <div id="message">
-      Ouverture de la boutique...
-    </div>
-
-
-    <a
-      id="openButton"
-      class="open-button"
-      href="https://script.google.com/macros/s/AKfycbytGm93SHaABCqKlpXs3_lBhlWdRd57Of8yiHJipkU6nsWfWTsmxSBID3zrnBYl4grv/exec"
-    >
-      🛍️ Accéder à la boutique
-    </a>
-
-
-    <div class="small">
-      AS MONTANDON • Boutique officielle du club
-    </div>
-
-  </main>
-
-
-
-  <script>
-
-    /* =====================================
-       LIEN DE TA BOUTIQUE APPS SCRIPT
-    ====================================== */
-
-    const BOUTIQUE_URL =
-      'https://script.google.com/macros/s/AKfycbytGm93SHaABCqKlpXs3_lBhlWdRd57Of8yiHJipkU6nsWfWTsmxSBID3zrnBYl4grv/exec';
-
-
-
-    /* =====================================
-       DÉTECTION MODE APPLICATION
-    ====================================== */
-
-    const modeApplication =
-      window.matchMedia(
-        '(display-mode: standalone)'
-      ).matches
-      ||
-      window.navigator.standalone === true;
-
-
-
-    /*
-     * Si la personne ouvre l'icône
-     * depuis son écran d'accueil,
-     * on l'envoie automatiquement
-     * vers la boutique.
-     */
-
-    if (modeApplication) {
-
-      document
-        .getElementById('message')
-        .textContent =
-          'Ouverture de la boutique...';
-
-
-      setTimeout(
-        function() {
-
-          window.location.replace(
-            BOUTIQUE_URL
-          );
-
-        },
-        700
-      );
-
-    }
-
-    else {
-
-      /*
-       * Dans un navigateur normal :
-       * on affiche le bouton.
-       */
-
-      document
-        .getElementById('loading')
-        .style.display =
-          'none';
-
-
-      document
-        .getElementById('message')
-        .textContent =
-          'Accédez à la boutique du club.';
-
-
-      document
-        .getElementById('openButton')
-        .href =
-          BOUTIQUE_URL;
-
-    }
-
-  </script>
-
+  <iframe
+    id="boutiqueFrame"
+    src="https://script.google.com/macros/s/AKfycbytGm93SHaABCqKlpXs3_lBhlWdRd57Of8yiHJipkU6nsWfWTsmxSBID3zrnBYl4grv/exec"
+    allow="clipboard-read; clipboard-write"
+  ></iframe>
 
 </body>
 
