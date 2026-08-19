@@ -1,0 +1,30 @@
+{
+  "name": "Boutique ASM",
+  "short_name": "Boutique ASM",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#28B0FD",
+  "theme_color": "#28B0FD",
+  "description": "Boutique officielle de l'AS Montandon",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/B5ChVh5c/Logo-APP.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/B5ChVh5c/Logo-APP.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/B5ChVh5c/Logo-APP.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
